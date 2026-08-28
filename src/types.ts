@@ -111,3 +111,25 @@ export interface DailyComparisonResult {
   isHighConsumptionAlert?: boolean;
 }
 
+
+export interface Meter {
+  id: string;
+  user_id: string;
+  meter_name: string;
+  meter_type: string;
+  state: string;
+  created_at: number;
+}
+
+export interface DBPrediction {
+  id: string;
+  from_date: string;
+  to_date: string;
+  meter_units: number;
+  state: string;
+  subsidy_available: string;
+  projected_monthly_units: number;
+  predicted_monthly_bill: number;
+  predicted_monthly_net_bill: number;
+  created_at: number;
+}

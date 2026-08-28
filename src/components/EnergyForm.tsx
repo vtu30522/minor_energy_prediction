@@ -52,7 +52,7 @@ export function EnergyForm({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-zinc-100 dark:border-zinc-800 gap-2">
         <div>
           <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
-            <Zap className="w-4 h-4 text-emerald-600 dark:text-emerald-400 fill-current" />
+            <Zap className="w-4 h-4 text-zinc-600 dark:text-zinc-400 fill-current" />
             Input Parameters
           </h2>
           <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
@@ -66,7 +66,7 @@ export function EnergyForm({
             id="sample-data-btn"
             type="button"
             onClick={setSample128}
-            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 rounded-lg transition-colors cursor-pointer border border-emerald-200 dark:border-emerald-800"
+            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-zinc-700 dark:text-zinc-300 bg-zinc-50 dark:bg-zinc-950/60 hover:bg-zinc-100 dark:hover:bg-zinc-900/60 rounded-lg transition-colors cursor-pointer border border-zinc-200 dark:border-zinc-800"
             title="Fill with 128 units 3-day sample"
           >
             Sample (128u)
@@ -75,7 +75,7 @@ export function EnergyForm({
             id="sample-316-btn"
             type="button"
             onClick={setSample316}
-            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 rounded-lg transition-colors cursor-pointer border border-blue-200 dark:border-blue-800"
+            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-zinc-700 dark:text-zinc-300 bg-zinc-50 dark:bg-zinc-950/60 hover:bg-zinc-100 dark:hover:bg-zinc-900/60 rounded-lg transition-colors cursor-pointer border border-zinc-200 dark:border-zinc-800"
             title="Fill with 316 units full month validation sample"
           >
             Sample (316u)
@@ -86,10 +86,10 @@ export function EnergyForm({
       {error && (
         <div
           id="form-error-alert"
-          className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-xs font-medium flex items-start gap-2"
+          className="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-950/40 border border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 text-xs font-medium flex items-start gap-2"
           role="alert"
         >
-          <span className="text-rose-500 font-bold">•</span>
+          <span className="text-zinc-500 font-bold">•</span>
           <span>{error}</span>
         </div>
       )}
@@ -101,7 +101,7 @@ export function EnergyForm({
             htmlFor="from_date"
             className="flex items-center gap-1.5 text-xs font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5"
           >
-            <Calendar className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+            <Calendar className="w-3.5 h-3.5 text-zinc-600 dark:text-zinc-400" />
             From Date
           </label>
           <input
@@ -110,7 +110,7 @@ export function EnergyForm({
             required
             value={formData.fromDate}
             onChange={(e) => handleChange('fromDate', e.target.value)}
-            className="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-zinc-900 dark:text-white text-sm"
+            className="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-zinc-500 text-zinc-900 dark:text-white text-sm"
           />
         </div>
 
@@ -120,7 +120,7 @@ export function EnergyForm({
             htmlFor="to_date"
             className="flex items-center gap-1.5 text-xs font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5"
           >
-            <Calendar className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+            <Calendar className="w-3.5 h-3.5 text-zinc-600 dark:text-zinc-400" />
             To Date
           </label>
           <input
@@ -129,7 +129,7 @@ export function EnergyForm({
             required
             value={formData.toDate}
             onChange={(e) => handleChange('toDate', e.target.value)}
-            className="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-zinc-900 dark:text-white text-sm"
+            className="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-zinc-500 text-zinc-900 dark:text-white text-sm"
           />
         </div>
 
@@ -139,7 +139,7 @@ export function EnergyForm({
             htmlFor="units"
             className="flex items-center gap-1.5 text-xs font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5"
           >
-            <Gauge className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+            <Gauge className="w-3.5 h-3.5 text-zinc-600 dark:text-zinc-400" />
             Units Consumed (kWh)
           </label>
           <div className="relative">
@@ -152,9 +152,9 @@ export function EnergyForm({
               placeholder="e.g. 128"
               value={formData.unitsConsumed}
               onChange={(e) => handleChange('unitsConsumed', e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-zinc-900 dark:text-white text-sm pr-14 font-medium"
+              className="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-zinc-500 text-zinc-900 dark:text-white text-sm pr-14 font-medium"
             />
-            <span className="absolute right-3.5 top-1/2 -tranzinc-y-1/2 text-xs font-semibold text-zinc-400">
+            <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-zinc-400">
               kWh
             </span>
           </div>
@@ -167,14 +167,14 @@ export function EnergyForm({
               htmlFor="state"
               className="flex items-center gap-1 text-xs font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5"
             >
-              <MapPin className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+              <MapPin className="w-3.5 h-3.5 text-zinc-600 dark:text-zinc-400" />
               State
             </label>
             <select
               id="state"
               value={formData.state}
               onChange={(e) => handleChange('state', e.target.value as StateCode)}
-              className="w-full px-3 py-2.5 bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-zinc-900 dark:text-white text-sm cursor-pointer"
+              className="w-full px-3 py-2.5 bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-zinc-500 text-zinc-900 dark:text-white text-sm cursor-pointer"
             >
               <option value="AP">AP (Andhra Pradesh)</option>
               <option value="TN">TN (Tamil Nadu)</option>
@@ -186,14 +186,14 @@ export function EnergyForm({
               htmlFor="subsidy"
               className="flex items-center gap-1 text-xs font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5"
             >
-              <Award className="w-3.5 h-3.5 text-amber-500" />
+              <Award className="w-3.5 h-3.5 text-zinc-500" />
               Government Subsidy
             </label>
             <select
               id="subsidy"
               value={formData.subsidy}
               onChange={(e) => handleChange('subsidy', e.target.value as SubsidyOption)}
-              className="w-full px-3 py-2.5 bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-zinc-900 dark:text-white text-sm cursor-pointer"
+              className="w-full px-3 py-2.5 bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-zinc-500 text-zinc-900 dark:text-white text-sm cursor-pointer"
             >
               <option value="Yes">Yes (Eligible)</option>
               <option value="No">No (Standard)</option>
@@ -206,7 +206,7 @@ export function EnergyForm({
           <button
             id="predict-bill-btn"
             type="submit"
-            className="w-full py-3.5 bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-100 dark:text-zinc-900 text-white font-bold rounded-xl transition-all shadow-sm shadow-emerald-600/30 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
+            className="w-full py-3.5 bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-100 dark:text-zinc-900 text-white font-bold rounded-xl transition-all shadow-sm shadow-zinc-600/30 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
           >
             <Sparkles className="w-4 h-4" />
             <span>Predict Consumption &amp; Calculate Bill</span>

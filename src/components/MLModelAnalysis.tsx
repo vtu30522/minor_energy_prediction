@@ -119,7 +119,7 @@ export function MLModelAnalysis({ metrics, onNavigateToPredictor }: MLModelAnaly
       fullName: 'Gradient Boosting Regressor',
       R2: (modelsData['Gradient Boosting Regressor']?.r2 ?? 0.9998) * 100,
       r2Raw: modelsData['Gradient Boosting Regressor']?.r2 ?? 0.9998,
-      fill: '#10b981'
+      fill: '#27272a'
     }
   ];
 
@@ -152,37 +152,37 @@ export function MLModelAnalysis({ metrics, onNavigateToPredictor }: MLModelAnaly
     {
       step: 1,
       title: 'User Input',
-      icon: <Database className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />,
+      icon: <Database className="w-5 h-5 text-zinc-600 dark:text-zinc-400" />,
       desc: 'User provides from_date, to_date, meter_units, state, and subsidy_available.'
     },
     {
       step: 2,
       title: 'Date & Consumption Processing',
-      icon: <Activity className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
+      icon: <Activity className="w-5 h-5 text-zinc-600 dark:text-zinc-400" />,
       desc: 'System computes billing_days (inclusive duration) and extracts month_days for the target cycle.'
     },
     {
       step: 3,
       title: 'Feature Engineering',
-      icon: <Layers className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />,
+      icon: <Layers className="w-5 h-5 text-zinc-600 dark:text-zinc-400" />,
       desc: 'Derives avg_units (daily pace), projected_monthly_units (monthly burn rate), state_AP, and subsidy binary.'
     },
     {
       step: 4,
       title: 'Trained Gradient Boosting Model',
-      icon: <Cpu className="w-5 h-5 text-amber-600 dark:text-amber-400" />,
+      icon: <Cpu className="w-5 h-5 text-zinc-600 dark:text-zinc-400" />,
       desc: 'The trained Gradient Boosting Regressor (model.pkl, R² = 0.9998) processes the 8 clean feature inputs.'
     },
     {
       step: 5,
       title: 'Monthly Bill Prediction',
-      icon: <TrendingUp className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />,
+      icon: <TrendingUp className="w-5 h-5 text-zinc-600 dark:text-zinc-400" />,
       desc: 'Outputs the final predicted net electricity bill (in ₹) with low error (MAE ₹11.22, RMSE ₹15.86).'
     },
     {
       step: 6,
       title: 'Results Dashboard',
-      icon: <Award className="w-5 h-5 text-purple-600 dark:text-purple-400" />,
+      icon: <Award className="w-5 h-5 text-zinc-600 dark:text-zinc-400" />,
       desc: 'Presents current period stats, monthly projections, AP telescopic slab breakdown, and tier alerts.'
     }
   ];
@@ -193,7 +193,7 @@ export function MLModelAnalysis({ metrics, onNavigateToPredictor }: MLModelAnaly
       <div className="bg-white dark:bg-zinc-900 rounded-2xl p-6 sm:p-8 border border-zinc-200/80 dark:border-zinc-800 shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-zinc-100 dark:border-zinc-800">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 mb-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-zinc-50 dark:bg-zinc-950/60 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 mb-2">
               <Award className="w-3.5 h-3.5" />
               Machine Learning Benchmarking
             </div>
@@ -207,9 +207,9 @@ export function MLModelAnalysis({ metrics, onNavigateToPredictor }: MLModelAnaly
           {onNavigateToPredictor && (
             <button
               onClick={onNavigateToPredictor}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 dark:bg-emerald-600 hover:bg-zinc-800 dark:hover:bg-emerald-500 text-white text-xs font-semibold transition-all shadow-xs shrink-0 self-start md:self-center cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 dark:bg-zinc-600 hover:bg-zinc-800 dark:hover:bg-zinc-500 text-white text-xs font-semibold transition-all shadow-xs shrink-0 self-start md:self-center cursor-pointer"
             >
-              <Zap className="w-4 h-4 text-emerald-400 dark:text-white" />
+              <Zap className="w-4 h-4 text-zinc-400 dark:text-white" />
               Open Live Predictor
               <ArrowRight className="w-4 h-4" />
             </button>
@@ -238,12 +238,12 @@ export function MLModelAnalysis({ metrics, onNavigateToPredictor }: MLModelAnaly
             </span>
           </div>
 
-          <div className="p-4 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60">
-            <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider block">Best Model</span>
-            <span className="text-lg sm:text-xl font-bold text-emerald-900 dark:text-emerald-200 mt-1 block truncate">
+          <div className="p-4 rounded-2xl bg-zinc-50/80 dark:bg-zinc-950/40 border border-zinc-200 dark:border-zinc-800/60">
+            <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-400 uppercase tracking-wider block">Best Model</span>
+            <span className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-zinc-200 mt-1 block truncate">
               {bestModelName}
             </span>
-            <span className="text-[11px] text-emerald-700 dark:text-emerald-400 font-medium mt-0.5 block">
+            <span className="text-[11px] text-zinc-700 dark:text-zinc-400 font-medium mt-0.5 block">
               Lowest MAE &amp; Lowest RMSE
             </span>
           </div>
@@ -265,7 +265,7 @@ export function MLModelAnalysis({ metrics, onNavigateToPredictor }: MLModelAnaly
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
           <div>
             <h3 className="text-lg font-bold text-zinc-900 dark:text-white tracking-tight flex items-center gap-2">
-              <GitBranch className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+              <GitBranch className="w-5 h-5 text-zinc-600 dark:text-zinc-400" />
               Model Performance Comparison
             </h3>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
@@ -294,15 +294,15 @@ export function MLModelAnalysis({ metrics, onNavigateToPredictor }: MLModelAnaly
                   key={row.name}
                   className={`transition-colors ${
                     row.isBest 
-                      ? 'bg-emerald-50/60 dark:bg-emerald-950/30 font-medium' 
+                      ? 'bg-zinc-50/60 dark:bg-zinc-950/30 font-medium' 
                       : 'hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40'
                   }`}
                 >
                   <td className="py-4 px-4 sm:px-6">
                     <div className="flex items-center gap-2.5">
-                      <div className={`w-2.5 h-2.5 rounded-full ${row.isBest ? 'bg-emerald-500 ring-4 ring-emerald-100 dark:ring-emerald-950' : 'bg-zinc-400'}`} />
+                      <div className={`w-2.5 h-2.5 rounded-full ${row.isBest ? 'bg-zinc-500 ring-4 ring-zinc-100 dark:ring-zinc-950' : 'bg-zinc-400'}`} />
                       <div>
-                        <span className={`font-semibold ${row.isBest ? 'text-emerald-950 dark:text-emerald-300 text-base' : 'text-zinc-900 dark:text-white'}`}>
+                        <span className={`font-semibold ${row.isBest ? 'text-zinc-950 dark:text-zinc-300 text-base' : 'text-zinc-900 dark:text-white'}`}>
                           {row.name}
                         </span>
                         <p className="text-xs text-zinc-500 dark:text-zinc-400 font-normal">
@@ -322,7 +322,7 @@ export function MLModelAnalysis({ metrics, onNavigateToPredictor }: MLModelAnaly
                   </td>
                   <td className="py-4 px-4 sm:px-6 text-center">
                     {row.isBest ? (
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-xs">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-zinc-600 text-white shadow-xs">
                         <Award className="w-3.5 h-3.5" />
                         Best Model
                       </span>
@@ -338,8 +338,8 @@ export function MLModelAnalysis({ metrics, onNavigateToPredictor }: MLModelAnaly
           </table>
         </div>
 
-        <div className="mt-4 p-3.5 rounded-2xl bg-emerald-50/50 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/60 text-xs text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+        <div className="mt-4 p-3.5 rounded-2xl bg-zinc-50/50 dark:bg-zinc-950/30 border border-zinc-100 dark:border-zinc-900/60 text-xs text-zinc-800 dark:text-zinc-300 flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 text-zinc-600 dark:text-zinc-400 shrink-0" />
           <span>
             <strong>Gradient Boosting Regressor</strong> achieved the lowest Mean Absolute Error (<strong>₹11.22</strong>) and lowest Root Mean Squared Error (<strong>₹15.86</strong>), and is selected as the primary production inference model.
           </span>
@@ -399,8 +399,8 @@ export function MLModelAnalysis({ metrics, onNavigateToPredictor }: MLModelAnaly
                     itemStyle={{ color: '#f8fafc' }}
                   />
                   <Legend wrapperStyle={{ paddingTop: '12px', fontSize: '12px' }} />
-                  <Bar dataKey="MAE" name="Mean Absolute Error (MAE)" fill="#0284c7" radius={[6, 6, 0, 0]} />
-                  <Bar dataKey="RMSE" name="Root Mean Squared Error (RMSE)" fill="#0f766e" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="MAE" name="Mean Absolute Error (MAE)" fill="#27272a" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="RMSE" name="Root Mean Squared Error (RMSE)" fill="#52525b" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -445,7 +445,7 @@ export function MLModelAnalysis({ metrics, onNavigateToPredictor }: MLModelAnaly
         {/* Section 1: Features Used for ML */}
         <div className="bg-white dark:bg-zinc-900 rounded-2xl p-6 sm:p-8 border border-zinc-200/80 dark:border-zinc-800 shadow-xs flex flex-col">
           <div className="flex items-center gap-2.5 pb-4 border-b border-zinc-100 dark:border-zinc-800">
-            <div className="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 flex items-center justify-center text-emerald-700 dark:text-emerald-400">
+            <div className="w-8 h-8 rounded-xl bg-zinc-100 dark:bg-zinc-950/60 flex items-center justify-center text-zinc-700 dark:text-zinc-400">
               <CheckCircle2 className="w-5 h-5" />
             </div>
             <div>
@@ -464,7 +464,7 @@ export function MLModelAnalysis({ metrics, onNavigateToPredictor }: MLModelAnaly
                     {idx + 1}
                   </span>
                   <div>
-                    <code className="font-mono font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">
+                    <code className="font-mono font-bold text-zinc-800 dark:text-zinc-300 bg-zinc-50 dark:bg-zinc-950/60 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-800">
                       {feat.name}
                     </code>
                     <p className="text-zinc-500 dark:text-zinc-400 text-[11px] mt-0.5">{feat.desc}</p>
@@ -485,7 +485,7 @@ export function MLModelAnalysis({ metrics, onNavigateToPredictor }: MLModelAnaly
         {/* Section 2: Features Excluded to Prevent Data Leakage */}
         <div className="bg-white dark:bg-zinc-900 rounded-2xl p-6 sm:p-8 border border-zinc-200/80 dark:border-zinc-800 shadow-xs flex flex-col">
           <div className="flex items-center gap-2.5 pb-4 border-b border-zinc-100 dark:border-zinc-800">
-            <div className="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-950/60 flex items-center justify-center text-amber-700 dark:text-amber-400">
+            <div className="w-8 h-8 rounded-xl bg-zinc-100 dark:bg-zinc-950/60 flex items-center justify-center text-zinc-700 dark:text-zinc-400">
               <Lock className="w-5 h-5" />
             </div>
             <div>
@@ -497,8 +497,8 @@ export function MLModelAnalysis({ metrics, onNavigateToPredictor }: MLModelAnaly
           </div>
 
           {/* Data Leakage Callout Box */}
-          <div className="mt-4 p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 leading-relaxed flex items-start gap-2.5">
-            <ShieldAlert className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+          <div className="mt-4 p-4 rounded-2xl bg-zinc-50/70 dark:bg-zinc-950/30 border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-900 dark:text-zinc-200 leading-relaxed flex items-start gap-2.5">
+            <ShieldAlert className="w-4 h-4 text-zinc-600 dark:text-zinc-400 shrink-0 mt-0.5" />
             <div>
               <strong className="font-semibold block mb-0.5">Data Leakage Prevention:</strong>
               These billing-output columns are strictly excluded from the model input feature matrix to prevent data leakage. In real-world inference, billing sub-charges and exact subsidy totals are computed downstream. Including them as inputs would artificially leak target calculations into features.
@@ -509,17 +509,17 @@ export function MLModelAnalysis({ metrics, onNavigateToPredictor }: MLModelAnaly
             {featuresExcluded.map((feat) => (
               <div key={feat.name} className="py-2.5 flex items-start justify-between gap-3 text-xs">
                 <div className="flex items-center gap-2">
-                  <span className="w-5 h-5 rounded-full bg-red-50 dark:bg-red-950/60 text-red-600 dark:text-red-400 font-mono text-[10px] font-bold flex items-center justify-center shrink-0">
+                  <span className="w-5 h-5 rounded-full bg-zinc-50 dark:bg-zinc-950/60 text-zinc-600 dark:text-zinc-400 font-mono text-[10px] font-bold flex items-center justify-center shrink-0">
                     ✕
                   </span>
                   <div>
-                    <code className="font-mono font-semibold text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/60 px-1.5 py-0.5 rounded border border-red-200 dark:border-red-800">
+                    <code className="font-mono font-semibold text-zinc-700 dark:text-zinc-300 bg-zinc-50 dark:bg-zinc-950/60 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-800">
                       {feat.name}
                     </code>
                     <p className="text-zinc-500 dark:text-zinc-400 text-[11px] mt-0.5">{feat.reason}</p>
                   </div>
                 </div>
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-red-500 dark:text-red-400 bg-red-50 dark:bg-red-950/60 px-2 py-0.5 rounded-full shrink-0">
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 bg-zinc-50 dark:bg-zinc-950/60 px-2 py-0.5 rounded-full shrink-0">
                   Excluded
                 </span>
               </div>
@@ -532,7 +532,7 @@ export function MLModelAnalysis({ metrics, onNavigateToPredictor }: MLModelAnaly
       <div className="bg-white dark:bg-zinc-900 rounded-2xl p-6 sm:p-8 border border-zinc-200/80 dark:border-zinc-800 shadow-xs">
         <div className="mb-6">
           <h3 className="text-lg font-bold text-zinc-900 dark:text-white tracking-tight flex items-center gap-2">
-            <TrendingUp className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+            <TrendingUp className="w-5 h-5 text-zinc-600 dark:text-zinc-400" />
             HOW THE PREDICTION WORKS
           </h3>
           <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
@@ -569,17 +569,17 @@ export function MLModelAnalysis({ metrics, onNavigateToPredictor }: MLModelAnaly
 
         {/* Linear Flow Indicator */}
         <div className="mt-6 p-4 rounded-2xl bg-zinc-900 dark:bg-zinc-950 text-zinc-300 border border-zinc-800 flex flex-wrap items-center justify-center gap-2 text-xs font-medium">
-          <span className="text-emerald-400 font-semibold">User Input</span>
+          <span className="text-zinc-400 font-semibold">User Input</span>
           <span className="text-zinc-600">&rarr;</span>
           <span className="text-zinc-200">Date &amp; Consumption Processing</span>
           <span className="text-zinc-600">&rarr;</span>
           <span className="text-zinc-200">Feature Engineering</span>
           <span className="text-zinc-600">&rarr;</span>
-          <span className="text-amber-300 font-semibold">Trained Gradient Boosting Model</span>
+          <span className="text-zinc-300 font-semibold">Trained Gradient Boosting Model</span>
           <span className="text-zinc-600">&rarr;</span>
-          <span className="text-emerald-300 font-semibold">Monthly Bill Prediction</span>
+          <span className="text-zinc-300 font-semibold">Monthly Bill Prediction</span>
           <span className="text-zinc-600">&rarr;</span>
-          <span className="text-purple-300">Results Dashboard</span>
+          <span className="text-zinc-300">Results Dashboard</span>
         </div>
       </div>
     </div>

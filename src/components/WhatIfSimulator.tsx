@@ -47,17 +47,17 @@ export function WhatIfSimulator({ result }: WhatIfSimulatorProps) {
   };
 
   return (
-    <div id="what-if-simulator" className="bg-white dark:bg-zinc-900 rounded-2xl border border-emerald-200 dark:border-emerald-900/40 shadow-sm p-6 sm:p-8 flex flex-col gap-6 relative overflow-hidden mt-6">
-      <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 dark:bg-emerald-500/15 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
+    <div id="what-if-simulator" className="bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-900/40 shadow-sm p-6 sm:p-8 flex flex-col gap-6 relative overflow-hidden mt-6">
+      <div className="absolute top-0 right-0 w-80 h-80 bg-zinc-500/10 dark:bg-zinc-500/15 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
       
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-emerald-100 dark:border-emerald-900/30 gap-3 relative z-10">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-zinc-100 dark:border-zinc-900/30 gap-3 relative z-10">
         <div>
           <div className="flex items-center gap-2">
             <span className="flex h-2 w-2 relative">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-zinc-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-zinc-500"></span>
             </span>
-            <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest flex items-center gap-1.5">
+            <span className="text-xs font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-widest flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" />
               Interactive Simulator
             </span>
@@ -83,7 +83,7 @@ export function WhatIfSimulator({ result }: WhatIfSimulatorProps) {
               step="1"
               value={reductionPercent}
               onChange={(e) => setReductionPercent(Number(e.target.value))}
-              className="w-full h-2 bg-zinc-200 dark:bg-zinc-700 rounded-lg appearance-none cursor-pointer accent-emerald-600"
+              className="w-full h-2 bg-zinc-200 dark:bg-zinc-700 rounded-lg appearance-none cursor-pointer accent-zinc-600"
             />
             <div className="flex justify-between text-xs text-zinc-500 font-medium px-1 mt-1">
               <span>0%</span>
@@ -99,7 +99,7 @@ export function WhatIfSimulator({ result }: WhatIfSimulatorProps) {
                 onClick={() => setReductionPercent(preset)}
                 className={`flex-1 py-2 px-3 rounded-xl border text-sm font-bold transition-all ${
                   reductionPercent === preset
-                    ? 'bg-emerald-100 border-emerald-300 text-emerald-800 dark:bg-emerald-900/40 dark:border-emerald-600 dark:text-emerald-300'
+                    ? 'bg-zinc-100 border-zinc-300 text-zinc-800 dark:bg-zinc-900/40 dark:border-zinc-600 dark:text-zinc-300'
                     : 'bg-white border-zinc-200 text-zinc-600 hover:bg-zinc-50 dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-700/70'
                 }`}
               >
@@ -127,7 +127,7 @@ export function WhatIfSimulator({ result }: WhatIfSimulatorProps) {
               </span>
               <div>
                 <div className="flex items-center gap-1.5 text-zinc-900 dark:text-white font-extrabold text-lg sm:text-xl font-mono tracking-tight">
-                  <Zap className="w-4 h-4 text-amber-500" />
+                  <Zap className="w-4 h-4 text-zinc-500" />
                   {formatUnits(currentUnits)} <span className="text-sm font-normal text-zinc-500 dark:text-zinc-400">kWh</span>
                 </div>
                 <div className="flex items-center gap-1.5 text-zinc-900 dark:text-white font-extrabold text-xl sm:text-2xl mt-1 tracking-tight">
@@ -137,16 +137,16 @@ export function WhatIfSimulator({ result }: WhatIfSimulatorProps) {
             </div>
 
             {/* Simulated State */}
-            <div className="bg-emerald-50 dark:bg-emerald-900/30 rounded-2xl p-4 sm:p-5 border border-emerald-200 dark:border-emerald-800/60 flex flex-col justify-between relative overflow-hidden shadow-inner">
-              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-3 z-10 relative">
+            <div className="bg-zinc-50 dark:bg-zinc-900/30 rounded-2xl p-4 sm:p-5 border border-zinc-200 dark:border-zinc-800/60 flex flex-col justify-between relative overflow-hidden shadow-inner">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-400 mb-3 z-10 relative">
                 After Reduction
               </span>
               <div className="z-10 relative">
-                <div className="flex items-center gap-1.5 text-emerald-900 dark:text-emerald-100 font-extrabold text-lg sm:text-xl font-mono tracking-tight">
-                  <Leaf className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                  {formatUnits(simulatedData.newUnits)} <span className="text-sm font-normal text-emerald-700 dark:text-emerald-300/70">kWh</span>
+                <div className="flex items-center gap-1.5 text-zinc-900 dark:text-zinc-100 font-extrabold text-lg sm:text-xl font-mono tracking-tight">
+                  <Leaf className="w-4 h-4 text-zinc-600 dark:text-zinc-400" />
+                  {formatUnits(simulatedData.newUnits)} <span className="text-sm font-normal text-zinc-700 dark:text-zinc-300/70">kWh</span>
                 </div>
-                <div className="flex items-center gap-1.5 text-emerald-900 dark:text-emerald-100 font-extrabold text-xl sm:text-2xl mt-1 tracking-tight">
+                <div className="flex items-center gap-1.5 text-zinc-900 dark:text-zinc-100 font-extrabold text-xl sm:text-2xl mt-1 tracking-tight">
                   {formatCurrency(simulatedData.newBill)}
                 </div>
               </div>
@@ -155,9 +155,9 @@ export function WhatIfSimulator({ result }: WhatIfSimulatorProps) {
           </div>
 
           {/* Potential Saving Result */}
-          <div className="bg-gradient-to-r from-emerald-600 to-teal-500 dark:from-emerald-700 dark:to-teal-600 rounded-2xl p-5 sm:p-6 text-white shadow-sm flex items-center justify-between">
+          <div className="bg-gradient-to-r from-zinc-600 to-zinc-500 dark:from-zinc-700 dark:to-zinc-600 rounded-2xl p-5 sm:p-6 text-white shadow-sm flex items-center justify-between">
             <div>
-              <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-emerald-100 block mb-1">
+              <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-zinc-100 block mb-1">
                 Potential Monthly Saving
               </span>
               <div className="text-3xl sm:text-4xl font-extrabold tracking-tight">

@@ -1,0 +1,77 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() { return request.auth != null; }
+    function isValidId(id) { return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); }
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+
+    function isValidUser(data) {
+      return data.keys().hasAll(['name', 'email', 'created_at']) && data.keys().size() == 3 &&
+             data.name is string && data.name.size() <= 100 &&
+             data.email is string && data.email.size() <= 200 &&
+             data.created_at is number;
+    }
+
+    match /users/{userId} {
+      allow read: if isSignedIn() && request.auth.uid == userId;
+      allow create: if isSignedIn() && request.auth.uid == userId && isValidId(userId) && isValidUser(incoming());
+      allow update: if isSignedIn() && request.auth.uid == userId && isValidId(userId) && isValidUser(incoming()) && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'email']) && incoming().created_at == existing().created_at;
+      allow delete: if false;
+
+      function isValidMeter(data) {
+        return data.keys().hasAll(['meter_name', 'meter_type', 'state', 'created_at']) && data.keys().size() == 4 &&
+               data.meter_name is string && data.meter_name.size() <= 50 &&
+               data.meter_type is string && (data.meter_type == 'Home' || data.meter_type == 'Office' || data.meter_type == 'Shop' || data.meter_type == 'Factory' || data.meter_type == 'Other') &&
+               data.state is string && (data.state == 'AP' || data.state == 'TN') &&
+               data.created_at is number;
+      }
+
+      match /meters/{meterId} {
+        allow read: if isSignedIn() && request.auth.uid == userId;
+        allow create: if isSignedIn() && request.auth.uid == userId && isValidId(meterId) && exists(/databases/$(database)/documents/users/$(userId)) && isValidMeter(incoming());
+        allow update: if isSignedIn() && request.auth.uid == userId && isValidId(meterId) && isValidMeter(incoming()) && incoming().diff(existing()).affectedKeys().hasOnly(['meter_name', 'meter_type', 'state']) && incoming().created_at == existing().created_at;
+        allow delete: if isSignedIn() && request.auth.uid == userId && isValidId(meterId);
+
+        function isValidDailyUsage(data) {
+          return data.keys().hasAll(['date', 'meter_units', 'created_at']) && data.keys().size() == 3 &&
+                 data.date is string && data.date.size() <= 10 &&
+                 data.meter_units is number &&
+                 data.created_at is number;
+        }
+
+        match /daily_usage/{usageId} {
+          allow read: if isSignedIn() && request.auth.uid == userId;
+          allow create: if isSignedIn() && request.auth.uid == userId && isValidId(usageId) && exists(/databases/$(database)/documents/users/$(userId)/meters/$(meterId)) && isValidDailyUsage(incoming());
+          allow update: if isSignedIn() && request.auth.uid == userId && isValidId(usageId) && isValidDailyUsage(incoming()) && incoming().diff(existing()).affectedKeys().hasOnly(['meter_units']) && incoming().date == existing().date && incoming().created_at == existing().created_at;
+          allow delete: if isSignedIn() && request.auth.uid == userId && isValidId(usageId);
+        }
+
+        function isValidPrediction(data) {
+          return data.keys().hasAll(['from_date', 'to_date', 'meter_units', 'state', 'subsidy_available', 'projected_monthly_units', 'predicted_monthly_bill', 'predicted_monthly_net_bill', 'created_at']) && data.keys().size() == 9 &&
+                 data.from_date is string && data.from_date.size() <= 20 &&
+                 data.to_date is string && data.to_date.size() <= 20 &&
+                 data.meter_units is number &&
+                 data.state is string && (data.state == 'AP' || data.state == 'TN') &&
+                 data.subsidy_available is string && (data.subsidy_available == 'Yes' || data.subsidy_available == 'No') &&
+                 data.projected_monthly_units is number &&
+                 data.predicted_monthly_bill is number &&
+                 data.predicted_monthly_net_bill is number &&
+                 data.created_at is number;
+        }
+
+        match /predictions/{predictionId} {
+          allow read: if isSignedIn() && request.auth.uid == userId;
+          allow create: if isSignedIn() && request.auth.uid == userId && isValidId(predictionId) && exists(/databases/$(database)/documents/users/$(userId)/meters/$(meterId)) && isValidPrediction(incoming());
+          allow update: if false;
+          allow delete: if isSignedIn() && request.auth.uid == userId && isValidId(predictionId);
+        }
+      }
+    }
+  }
+}

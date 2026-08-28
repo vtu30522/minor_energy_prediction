@@ -17,8 +17,8 @@ export function EnergyAdvisor({ result, trackingMetrics, dailyLogs }: EnergyAdvi
     let observation = 'Your energy consumption is currently within your recent pattern.';
     let action = 'Continue your current energy habits to maintain this baseline.';
     let potentialSaving = 0;
-    let icon = <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />;
-    let colorClass = 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200';
+    let icon = <CheckCircle2 className="w-5 h-5 text-zinc-600 dark:text-zinc-400" />;
+    let colorClass = 'bg-zinc-50 dark:bg-zinc-950/40 border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-200';
 
     // 1. Calculate savings (10% reduction) if result exists
     if (result && result.projectedMonthlyUnits > 0) {
@@ -40,20 +40,20 @@ export function EnergyAdvisor({ result, trackingMetrics, dailyLogs }: EnergyAdvi
           statusLabel = 'Unusually High';
           observation = "Today's usage is significantly higher than your recent average.";
           action = "Possible contributors include ACs, water heaters and other high-power appliances.";
-          icon = <AlertTriangle className="w-5 h-5 text-rose-600 dark:text-rose-400" />;
-          colorClass = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800 text-rose-950 dark:text-rose-200';
+          icon = <AlertTriangle className="w-5 h-5 text-zinc-600 dark:text-zinc-400" />;
+          colorClass = 'bg-zinc-50 dark:bg-zinc-950/40 border-zinc-300 dark:border-zinc-800 text-zinc-950 dark:text-zinc-200';
         } else if (percentIncrease > 25) {
           statusLabel = 'High Usage';
           observation = "Today's usage is considerably higher than your recent average.";
           action = "Possible contributors include ACs, water heaters and other high-power appliances.";
-          icon = <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400" />;
-          colorClass = 'bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-800 text-amber-950 dark:text-amber-200';
+          icon = <AlertTriangle className="w-5 h-5 text-zinc-600 dark:text-zinc-400" />;
+          colorClass = 'bg-zinc-50 dark:bg-zinc-950/40 border-zinc-300 dark:border-zinc-800 text-zinc-950 dark:text-zinc-200';
         } else if (trackingMetrics.trend === 'Increasing') {
           statusLabel = 'Trending Upward';
           observation = "Your energy consumption is trending upward.";
           action = "Consider reviewing high-power appliances.";
-          icon = <TrendingUp className="w-5 h-5 text-amber-600 dark:text-amber-400" />;
-          colorClass = 'bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-800 text-amber-950 dark:text-amber-200';
+          icon = <TrendingUp className="w-5 h-5 text-zinc-600 dark:text-zinc-400" />;
+          colorClass = 'bg-zinc-50 dark:bg-zinc-950/40 border-zinc-300 dark:border-zinc-800 text-zinc-950 dark:text-zinc-200';
         }
       }
     }
@@ -71,8 +71,8 @@ export function EnergyAdvisor({ result, trackingMetrics, dailyLogs }: EnergyAdvi
             statusLabel = 'Approaching Tariff Tier';
             observation = "Your projected monthly consumption may result in a higher tariff tier.";
             action = "Reducing daily usage could lower your estimated bill.";
-            icon = <Lightbulb className="w-5 h-5 text-blue-600 dark:text-blue-400" />;
-            colorClass = 'bg-blue-50 dark:bg-blue-950/40 border-blue-300 dark:border-blue-800 text-blue-950 dark:text-blue-200';
+            icon = <Lightbulb className="w-5 h-5 text-zinc-600 dark:text-zinc-400" />;
+            colorClass = 'bg-zinc-50 dark:bg-zinc-950/40 border-zinc-300 dark:border-zinc-800 text-zinc-950 dark:text-zinc-200';
         }
     }
 
@@ -89,11 +89,11 @@ export function EnergyAdvisor({ result, trackingMetrics, dailyLogs }: EnergyAdvi
 
   return (
     <div id="energy-advisor" className="bg-white dark:bg-zinc-900 rounded-2xl p-6 sm:p-8 border border-zinc-200 dark:border-zinc-800 shadow-sm relative overflow-hidden mt-6">
-      <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none -mr-10 -mt-10"></div>
+      <div className="absolute top-0 right-0 w-64 h-64 bg-zinc-500/10 rounded-full blur-3xl pointer-events-none -mr-10 -mt-10"></div>
       
       <div className="flex items-center gap-2 mb-6 relative z-10 border-b border-zinc-100 dark:border-zinc-800 pb-4">
-         <div className="w-8 h-8 rounded-xl bg-indigo-100 dark:bg-indigo-500/20 flex items-center justify-center">
-            <BrainCircuit className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+         <div className="w-8 h-8 rounded-xl bg-zinc-100 dark:bg-zinc-500/20 flex items-center justify-center">
+            <BrainCircuit className="w-4 h-4 text-zinc-600 dark:text-zinc-400" />
          </div>
          <h2 className="text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-white tracking-tight">
            AI ENERGY ADVISOR

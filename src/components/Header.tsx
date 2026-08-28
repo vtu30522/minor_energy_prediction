@@ -1,5 +1,8 @@
+import { AuthStatus } from "./AuthStatus";
+import { MeterSelector } from "./MeterSelector";
 import React, { useState } from 'react';
 import {
+  MessageSquare,
   Zap,
   BarChart3,
   Calculator,
@@ -14,6 +17,7 @@ import {
   Menu,
   X
 } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 
 export type NavigationTab =
   | 'dashboard'
@@ -23,7 +27,9 @@ export type NavigationTab =
   | 'forecast'
   | 'analysis'
   | 'validation'
-  | 'report';
+  | 'report'
+  | 'history'
+  | 'chat';
 
 interface HeaderProps {
   activeTab: NavigationTab;
@@ -34,6 +40,7 @@ interface HeaderProps {
 
 export function Header({ activeTab, onTabChange, isDark = false, onToggleTheme }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { user } = useAuth();
 
   const navItems = [
     { id: 'dashboard' as NavigationTab, label: 'Overview', icon: LayoutDashboard },
@@ -43,7 +50,9 @@ export function Header({ activeTab, onTabChange, isDark = false, onToggleTheme }
     { id: 'forecast' as NavigationTab, label: 'Forecast', icon: TrendingUp },
     { id: 'analysis' as NavigationTab, label: 'ML Analysis', icon: BarChart3, badge: '100K' },
     { id: 'validation' as NavigationTab, label: 'Validation', icon: ShieldCheck },
+    { id: 'history' as NavigationTab, label: 'History', icon: FileText },
     { id: 'report' as NavigationTab, label: 'Reports', icon: FileText },
+    { id: 'chat' as NavigationTab, label: 'Assistant', icon: MessageSquare },
   ];
 
   const handleItemClick = (tab: NavigationTab) => {
@@ -56,7 +65,7 @@ export function Header({ activeTab, onTabChange, isDark = false, onToggleTheme }
       {/* Top Status Bar */}
       <div className="bg-zinc-900 text-zinc-300 py-1.5 px-6 text-[11px] font-medium flex items-center justify-between border-b border-zinc-800/80">
         <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span className="w-1.5 h-1.5 rounded-full bg-zinc-400 animate-pulse"></span>
           <span className="tracking-wide">SYSTEM OPERATIONAL</span>
         </div>
         <div className="tracking-wide">
@@ -86,6 +95,8 @@ export function Header({ activeTab, onTabChange, isDark = false, onToggleTheme }
 
           {/* Right Actions: Theme Toggle & Mobile Hamburger */}
           <div className="flex items-center gap-3">
+            {user && <MeterSelector />}
+            <AuthStatus />
             {onToggleTheme && (
               <button
                 id="theme-toggle-btn"

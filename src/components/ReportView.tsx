@@ -28,6 +28,7 @@ import html2canvas from 'html2canvas';
 import { DailyLogEntry, ModelMetricsData, PredictionResult, MLPredictionResult } from '../types';
 import { calculateEnergyPrediction } from '../utils/calculator';
 import { calculateDailyTrackingMetrics } from '../utils/dailyAnalytics';
+import { useEnergyLogs } from '../hooks/useEnergyLogs';
 
 const STORAGE_KEY = 'smart_energy_daily_logs_v1';
 
@@ -59,7 +60,7 @@ export function ReportView({
   currentPredictionResult,
   currentMLResult,
 }: ReportViewProps) {
-  const [dailyLogs, setDailyLogs] = useState<DailyLogEntry[]>([]);
+  const { logs: dailyLogs } = useEnergyLogs();
   const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
   const [pdfGenerationStatus, setPdfGenerationStatus] = useState<string | null>(null);
 
@@ -70,20 +71,7 @@ export function ReportView({
   const monthlyPaceChartRef = useRef<HTMLDivElement>(null);
   const billEstimateChartRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored) {
-        const parsed: DailyLogEntry[] = JSON.parse(stored);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          const sorted = parsed.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
-          setDailyLogs(sorted);
-        }
-      }
-    } catch (e) {
-      console.error('Error loading daily logs for report:', e);
-    }
-  }, []);
+
 
   const chronologicalLogs = useMemo(() => {
     return [...dailyLogs].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
@@ -242,16 +230,16 @@ export function ReportView({
     const trend = trackingMetrics?.trend || 'Stable';
     let status = 'NORMAL';
     let recommendation = 'Your consumption is steady. Continue monitoring.';
-    let colorClass = 'border-emerald-500/30 bg-emerald-500/10 text-emerald-500';
+    let colorClass = 'border-zinc-500/30 bg-zinc-500/10 text-zinc-500';
     
     if (trend === 'Increasing' || avg > 50) {
       status = 'HIGH ALERT';
       recommendation = 'Usage is climbing. Consider optimizing air conditioning or water heating use.';
-      colorClass = 'border-rose-500/30 bg-rose-500/10 text-rose-500';
+      colorClass = 'border-zinc-500/30 bg-zinc-500/10 text-zinc-500';
     } else if (trend === 'Decreasing') {
       status = 'EXCELLENT';
       recommendation = 'Great job reducing your energy footprint! Keep it up.';
-      colorClass = 'border-blue-500/30 bg-blue-500/10 text-blue-500';
+      colorClass = 'border-zinc-500/30 bg-zinc-500/10 text-zinc-500';
     }
 
     const currentUnits = reportSummary.projectedMonthly;
@@ -461,7 +449,7 @@ export function ReportView({
       <div className="bg-zinc-900 dark:bg-zinc-950 rounded-2xl p-6 sm:p-8 text-white shadow-sm relative overflow-hidden border border-zinc-800">
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex items-start gap-4">
-             <div className="w-12 h-12 rounded-2xl bg-indigo-500 text-white flex items-center justify-center shrink-0 shadow-sm mt-1">
+             <div className="w-12 h-12 rounded-2xl bg-zinc-500 text-white flex items-center justify-center shrink-0 shadow-sm mt-1">
                <FileText className="w-6 h-6" />
              </div>
              <div>
@@ -489,7 +477,7 @@ export function ReportView({
       </div>
 
       {chronologicalLogs.length === 0 && (
-        <div className="bg-amber-50 border border-amber-200 text-amber-800 px-4 py-3 rounded-xl flex items-center gap-3">
+        <div className="bg-zinc-50 border border-zinc-200 text-zinc-800 px-4 py-3 rounded-xl flex items-center gap-3">
           <AlertCircle className="w-5 h-5 shrink-0" />
           <p className="text-sm font-medium">Insufficient daily log data exists. Report is using fallback estimates from your last prediction.</p>
         </div>
@@ -501,12 +489,12 @@ export function ReportView({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <div><p className="text-sm text-zinc-500">Reporting Period</p><p className="font-bold text-zinc-900 dark:text-white">{reportSummary.period}</p></div>
           <div><p className="text-sm text-zinc-500">Total Consumption</p><p className="font-bold text-zinc-900 dark:text-white">{reportSummary.totalConsumption.toFixed(2)} kWh</p></div>
-          <div><p className="text-sm text-zinc-500">Average Daily Consumption</p><p className="font-bold text-emerald-600">{reportSummary.averageDaily.toFixed(2)} kWh</p></div>
-          <div><p className="text-sm text-zinc-500">Highest Daily Consumption</p><p className="font-bold text-rose-600">{reportSummary.highestDaily.toFixed(2)} kWh</p></div>
-          <div><p className="text-sm text-zinc-500">Lowest Daily Consumption</p><p className="font-bold text-blue-600">{reportSummary.lowestDaily.toFixed(2)} kWh</p></div>
+          <div><p className="text-sm text-zinc-500">Average Daily Consumption</p><p className="font-bold text-zinc-600">{reportSummary.averageDaily.toFixed(2)} kWh</p></div>
+          <div><p className="text-sm text-zinc-500">Highest Daily Consumption</p><p className="font-bold text-zinc-600">{reportSummary.highestDaily.toFixed(2)} kWh</p></div>
+          <div><p className="text-sm text-zinc-500">Lowest Daily Consumption</p><p className="font-bold text-zinc-600">{reportSummary.lowestDaily.toFixed(2)} kWh</p></div>
           <div><p className="text-sm text-zinc-500">Projected Monthly Consumption</p><p className="font-bold text-zinc-900 dark:text-white">{reportSummary.projectedMonthly.toFixed(2)} kWh</p></div>
           <div><p className="text-sm text-zinc-500">Estimated Monthly Bill</p><p className="font-bold text-zinc-900 dark:text-white">{formatCurrency(reportSummary.estimatedBill)}</p></div>
-          <div><p className="text-sm text-zinc-500">Predicted Monthly Bill</p><p className="font-bold text-indigo-600">{formatCurrency(reportSummary.predictedBill)}</p></div>
+          <div><p className="text-sm text-zinc-500">Predicted Monthly Bill</p><p className="font-bold text-zinc-600">{formatCurrency(reportSummary.predictedBill)}</p></div>
         </div>
       </div>
 
@@ -520,16 +508,16 @@ export function ReportView({
               <div className="col-span-2"><p className="text-sm text-zinc-500">Active Model:</p><p className="font-bold text-zinc-900 dark:text-white">{bestModelName}</p></div>
               <div><p className="text-sm text-zinc-500">MAE</p><p className="font-bold font-mono">{gbMetrics.mae}</p></div>
               <div><p className="text-sm text-zinc-500">RMSE</p><p className="font-bold font-mono">{gbMetrics.rmse}</p></div>
-              <div><p className="text-sm text-zinc-500">R²</p><p className="font-bold font-mono text-emerald-500">{gbMetrics.r2}</p></div>
+              <div><p className="text-sm text-zinc-500">R²</p><p className="font-bold font-mono text-zinc-500">{gbMetrics.r2}</p></div>
             </div>
           </div>
           <div>
             <h2 className="text-lg font-bold text-zinc-800 dark:text-zinc-100 mb-4 border-b pb-2 dark:border-zinc-800 text-center mt-2">PREDICTION VALIDATION</h2>
             <div className="grid grid-cols-2 gap-4">
               <div><p className="text-sm text-zinc-500">Rule-Based Estimate</p><p className="font-bold font-mono">{formatCurrency(reportSummary.estimatedBill)}</p></div>
-              <div><p className="text-sm text-zinc-500">ML Prediction</p><p className="font-bold font-mono text-indigo-500">{formatCurrency(reportSummary.predictedBill)}</p></div>
-              <div><p className="text-sm text-zinc-500">Difference</p><p className="font-bold font-mono text-rose-500">{formatCurrency(diff)}</p></div>
-              <div><p className="text-sm text-zinc-500">Difference %</p><p className="font-bold font-mono text-rose-500">{diffPct.toFixed(2)}%</p></div>
+              <div><p className="text-sm text-zinc-500">ML Prediction</p><p className="font-bold font-mono text-zinc-500">{formatCurrency(reportSummary.predictedBill)}</p></div>
+              <div><p className="text-sm text-zinc-500">Difference</p><p className="font-bold font-mono text-zinc-500">{formatCurrency(diff)}</p></div>
+              <div><p className="text-sm text-zinc-500">Difference %</p><p className="font-bold font-mono text-zinc-500">{diffPct.toFixed(2)}%</p></div>
             </div>
           </div>
         </div>
@@ -537,7 +525,7 @@ export function ReportView({
         {/* ENERGY ADVISOR */}
         <div className="bg-white dark:bg-zinc-900 rounded-2xl p-6 border border-zinc-200 dark:border-zinc-800 shadow-sm h-full">
           <h2 className="text-lg font-bold text-zinc-800 dark:text-zinc-100 mb-4 border-b pb-2 dark:border-zinc-800 flex items-center gap-2 justify-center">
-            <BrainCircuit className="w-5 h-5 text-indigo-500" /> ENERGY ADVISOR
+            <BrainCircuit className="w-5 h-5 text-zinc-500" /> ENERGY ADVISOR
           </h2>
           <div className={`p-5 rounded-2xl border ${advisor.colorClass} flex flex-col gap-4 mt-2 h-full`}>
             <div><p className="text-xs uppercase font-bold opacity-70">Current Trend</p><p className="font-bold text-lg">{advisor.trend}</p></div>
@@ -573,7 +561,7 @@ export function ReportView({
                 <tr key={row.id} className="border-b border-zinc-100 dark:border-zinc-800/50">
                   <td className="py-3 font-medium text-zinc-700 dark:text-zinc-300">{formatDateDisplay(row.date)}</td>
                   <td className="py-3 font-mono font-bold text-zinc-900 dark:text-white">{row.meter_units.toFixed(2)}</td>
-                  <td className={`py-3 font-mono font-bold ${rowDiff > 0 ? 'text-rose-500' : rowDiff < 0 ? 'text-emerald-500' : 'text-zinc-400'}`}>
+                  <td className={`py-3 font-mono font-bold ${rowDiff > 0 ? 'text-zinc-500' : rowDiff < 0 ? 'text-zinc-500' : 'text-zinc-400'}`}>
                     {changeStr}
                   </td>
                   <td className="py-3 text-zinc-600 dark:text-zinc-400">{row.state || 'AP'}</td>
@@ -603,7 +591,7 @@ export function ReportView({
                 <XAxis dataKey="shortDate" tick={{ fontSize: 11, fill: '#64748b' }} tickLine={false} />
                 <YAxis tick={{ fontSize: 11, fill: '#64748b' }} tickLine={false} />
                 <Tooltip />
-                <Area type="monotone" dataKey="units" stroke="#10b981" fill="#10b981" fillOpacity={0.2} />
+                <Area type="monotone" dataKey="units" stroke="#27272a" fill="#27272a" fillOpacity={0.2} />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -620,7 +608,7 @@ export function ReportView({
                 <YAxis tick={{ fontSize: 11, fill: '#64748b' }} tickLine={false} />
                 <Tooltip />
                 <Line type="monotone" dataKey="units" stroke="#94a3b8" strokeDasharray="5 5" name="Daily Units" dot={false} />
-                <Line type="monotone" dataKey="avg" stroke="#3b82f6" strokeWidth={3} name="7-Day Avg" dot={false} />
+                <Line type="monotone" dataKey="avg" stroke="#27272a" strokeWidth={3} name="7-Day Avg" dot={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -636,7 +624,7 @@ export function ReportView({
                 <XAxis dataKey="shortDate" tick={{ fontSize: 11, fill: '#64748b' }} tickLine={false} />
                 <YAxis tick={{ fontSize: 11, fill: '#64748b' }} tickLine={false} />
                 <Tooltip />
-                <Area type="monotone" dataKey="cumulativeUnits" stroke="#8b5cf6" fill="#8b5cf6" fillOpacity={0.2} />
+                <Area type="monotone" dataKey="cumulativeUnits" stroke="#52525b" fill="#52525b" fillOpacity={0.2} />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -652,7 +640,7 @@ export function ReportView({
                 <XAxis dataKey="dayNum" tick={{ fontSize: 11, fill: '#64748b' }} tickLine={false} />
                 <YAxis tick={{ fontSize: 11, fill: '#64748b' }} tickLine={false} />
                 <Tooltip />
-                <Line type="monotone" dataKey="projectedCumulative" stroke="#f59e0b" strokeWidth={3} dot={false} />
+                <Line type="monotone" dataKey="projectedCumulative" stroke="#27272a" strokeWidth={3} dot={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -670,7 +658,7 @@ export function ReportView({
                 <Tooltip />
                 <Bar dataKey="bill" radius={[0, 4, 4, 0]}>
                   {reducedBillData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={index === 0 ? '#ef4444' : '#10b981'} />
+                    <Cell key={`cell-${index}`} fill={index === 0 ? '#71717a' : '#27272a'} />
                   ))}
                 </Bar>
               </BarChart>

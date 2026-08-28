@@ -60,8 +60,8 @@ export function PredictionDisplay({
   if (isLoadingML && !result && !mlResult) {
     return (
       <div id="prediction-loading-state" className="bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 p-10 sm:p-14 text-center flex flex-col items-center justify-center gap-4">
-        <div className="w-16 h-16 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center animate-pulse-glow">
-          <BrainCircuit className="w-8 h-8 animate-spin text-emerald-600 dark:text-emerald-400" />
+        <div className="w-16 h-16 rounded-2xl bg-zinc-50 dark:bg-zinc-950/60 text-zinc-600 dark:text-zinc-400 flex items-center justify-center animate-pulse-glow">
+          <BrainCircuit className="w-8 h-8 animate-spin text-zinc-600 dark:text-zinc-400" />
         </div>
         <div>
           <h3 className="text-lg font-bold text-zinc-900 dark:text-white">
@@ -72,7 +72,7 @@ export function PredictionDisplay({
           </p>
         </div>
         <div className="w-48 h-1.5 bg-zinc-100 dark:bg-zinc-800 rounded-full overflow-hidden mt-2">
-          <div className="h-full bg-emerald-500 rounded-full animate-[pulse_1.5s_ease-in-out_infinite] w-3/4"></div>
+          <div className="h-full bg-zinc-500 rounded-full animate-[pulse_1.5s_ease-in-out_infinite] w-3/4"></div>
         </div>
       </div>
     );
@@ -81,7 +81,7 @@ export function PredictionDisplay({
   if (!result && !mlResult) {
     return (
       <div className="bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 shadow-xs p-10 sm:p-14 text-center flex flex-col items-center justify-center gap-3 text-zinc-400">
-        <div className="w-16 h-16 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-1">
+        <div className="w-16 h-16 rounded-2xl bg-zinc-50 dark:bg-zinc-950/60 text-zinc-600 dark:text-zinc-400 flex items-center justify-center mb-1">
           <Zap className="w-8 h-8 stroke-[1.5]" />
         </div>
         <h3 className="text-base font-bold text-zinc-800 dark:text-zinc-200">No prediction calculated yet</h3>
@@ -119,17 +119,17 @@ export function PredictionDisplay({
         id="ai-prediction-section"
         className="bg-zinc-900 dark:bg-zinc-950 text-white rounded-2xl border border-zinc-800 shadow-sm p-6 sm:p-8 flex flex-col gap-6 relative overflow-hidden"
       >
-        <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 dark:bg-emerald-500/15 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
-        <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-blue-500/10 dark:bg-blue-500/15 rounded-full blur-3xl pointer-events-none -mb-20"></div>
+        <div className="absolute top-0 right-0 w-80 h-80 bg-zinc-500/10 dark:bg-zinc-500/15 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
+        <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-zinc-500/10 dark:bg-zinc-500/15 rounded-full blur-3xl pointer-events-none -mb-20"></div>
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-zinc-800 gap-3 relative z-10">
           <div>
             <div className="flex items-center gap-2">
               <span className="flex h-2 w-2 relative">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-zinc-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-zinc-500"></span>
               </span>
-              <span className="text-xs font-bold text-emerald-400 uppercase tracking-widest flex items-center gap-1.5">
+              <span className="text-xs font-bold text-zinc-400 uppercase tracking-widest flex items-center gap-1.5">
                 <BrainCircuit className="w-3.5 h-3.5" />
                 Energy Prediction Engine
               </span>
@@ -139,8 +139,8 @@ export function PredictionDisplay({
             </h2>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-3 py-1 bg-emerald-950/80 border border-emerald-800/80 text-emerald-300 text-xs font-semibold rounded-lg flex items-center gap-1.5">
-              <Award className="w-3.5 h-3.5 text-amber-400" />
+            <span className="px-3 py-1 bg-zinc-950/80 border border-zinc-800/80 text-zinc-300 text-xs font-semibold rounded-lg flex items-center gap-1.5">
+              <Award className="w-3.5 h-3.5 text-zinc-400" />
               100,000 Trained Samples
             </span>
             <span className="px-3 py-1 bg-zinc-800 text-zinc-300 text-xs font-medium rounded-lg">
@@ -160,7 +160,7 @@ export function PredictionDisplay({
               <span className="text-xs font-bold uppercase tracking-wider text-zinc-300">
                 PREDICTED MONTHLY CONSUMPTION
               </span>
-              <div className="w-9 h-9 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center">
+              <div className="w-9 h-9 rounded-xl bg-zinc-500/20 text-zinc-400 flex items-center justify-center">
                 <Sparkles className="w-4 h-4" />
               </div>
             </div>
@@ -178,25 +178,25 @@ export function PredictionDisplay({
           {/* Predicted Monthly Bill */}
           <div
             id="predicted-monthly-bill-card"
-            className="bg-gradient-to-br from-emerald-900/90 to-teal-900/90 rounded-2xl border border-emerald-500/40 p-5 sm:p-6 flex flex-col justify-between shadow-sm shadow-emerald-950/50"
+            className="bg-gradient-to-br from-zinc-900/90 to-zinc-900/90 rounded-2xl border border-zinc-500/40 p-5 sm:p-6 flex flex-col justify-between shadow-sm shadow-zinc-950/50"
           >
-            <div className="flex items-center justify-between text-emerald-200 mb-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-200">
+            <div className="flex items-center justify-between text-zinc-200 mb-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-zinc-200">
                 PREDICTED MONTHLY BILL (NET BILL)
               </span>
-              <div className="w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center shadow-xs">
+              <div className="w-9 h-9 rounded-xl bg-zinc-500 text-white flex items-center justify-center shadow-xs">
                 <IndianRupee className="w-4 h-4" />
               </div>
             </div>
             <div>
               <div className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
                 {isLoadingML ? (
-                  <span className="text-xl font-normal text-emerald-200 animate-pulse">Calculating ML...</span>
+                  <span className="text-xl font-normal text-zinc-200 animate-pulse">Calculating ML...</span>
                 ) : (
                   formatCurrency(predictedMonthlyBill)
                 )}
               </div>
-              <p className="text-xs text-emerald-200 mt-2">
+              <p className="text-xs text-zinc-200 mt-2">
                 ML Predicted Net Payable Amount (accounting for Fixed, ED, FPPCA &amp; Subsidy)
               </p>
             </div>
@@ -230,11 +230,11 @@ export function PredictionDisplay({
               <span className="text-xs text-zinc-400 font-medium block">
                 Projected Monthly Energy Charge:
               </span>
-              <span className="text-xl font-bold text-emerald-400 mt-0.5 block">
+              <span className="text-xl font-bold text-zinc-400 mt-0.5 block">
                 {formatCurrency(projectedEnergyCharge)}
               </span>
             </div>
-            <span className="text-[11px] text-emerald-400/90 bg-emerald-950/60 border border-emerald-800/50 px-2.5 py-1 rounded-md">
+            <span className="text-[11px] text-zinc-400/90 bg-zinc-950/60 border border-zinc-800/50 px-2.5 py-1 rounded-md">
               AP LT-1 Slabs
             </span>
           </div>
@@ -246,7 +246,7 @@ export function PredictionDisplay({
           className="bg-zinc-950/60 rounded-2xl border border-zinc-800 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs relative z-10"
         >
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-zinc-500/20 text-zinc-300 flex items-center justify-center shrink-0">
               <CheckCircle2 className="w-4 h-4" />
             </div>
             <div>
@@ -262,7 +262,7 @@ export function PredictionDisplay({
           <div className="flex items-center gap-4 bg-zinc-900/90 px-4 py-2.5 rounded-xl border border-zinc-800 self-start sm:self-auto">
             <div>
               <span className="text-[10px] uppercase font-bold text-zinc-400 block">Variance</span>
-              <span className={`font-mono font-bold text-sm ${predictionDifference >= 0 ? 'text-emerald-300' : 'text-blue-300'}`}>
+              <span className={`font-mono font-bold text-sm ${predictionDifference >= 0 ? 'text-zinc-300' : 'text-zinc-300'}`}>
                 {predictionDifference >= 0 ? '+' : ''}{formatCurrency(predictionDifference)}
               </span>
             </div>
@@ -286,8 +286,8 @@ export function PredictionDisplay({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-zinc-100 dark:border-zinc-800 gap-3">
             <div>
               <div className="flex items-center gap-2">
-                <Receipt className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                <h3 className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest">
+                <Receipt className="w-4 h-4 text-zinc-600 dark:text-zinc-400" />
+                <h3 className="text-xs font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-widest">
                   Statutory Billing Engine
                 </h3>
               </div>
@@ -316,7 +316,7 @@ export function PredictionDisplay({
                 <span className="text-xs font-bold uppercase tracking-wider">
                   Units Consumed
                 </span>
-                <Zap className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <Zap className="w-4 h-4 text-zinc-600 dark:text-zinc-400" />
               </div>
               <div>
                 <div className="text-2xl sm:text-3xl font-light text-zinc-900 dark:text-white">
@@ -336,7 +336,7 @@ export function PredictionDisplay({
                 <span className="text-xs font-bold uppercase tracking-wider">
                   Billing Days
                 </span>
-                <CalendarDays className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                <CalendarDays className="w-4 h-4 text-zinc-600 dark:text-zinc-400" />
               </div>
               <div>
                 <div className="text-2xl sm:text-3xl font-light text-zinc-900 dark:text-white">
@@ -358,7 +358,7 @@ export function PredictionDisplay({
                 <span className="text-xs font-bold uppercase tracking-wider">
                   Avg. Daily Pace
                 </span>
-                <TrendingUp className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                <TrendingUp className="w-4 h-4 text-zinc-600 dark:text-zinc-400" />
               </div>
               <div>
                 <div className="text-2xl sm:text-3xl font-light text-zinc-900 dark:text-white">
@@ -372,10 +372,10 @@ export function PredictionDisplay({
             {/* Current Net Bill Card */}
             <div
               id="current-energy-charge-card"
-              className="bg-emerald-600 dark:bg-emerald-600 text-white rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-sm"
+              className="bg-zinc-600 dark:bg-zinc-600 text-white rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-sm"
             >
-              <div className="flex items-center justify-between text-emerald-100 mb-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-emerald-100">
+              <div className="flex items-center justify-between text-zinc-100 mb-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-zinc-100">
                   Current Net Bill
                 </span>
                 <IndianRupee className="w-4 h-4 text-white" />
@@ -384,7 +384,7 @@ export function PredictionDisplay({
                 <div className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
                   {formatCurrency(result.currentTariffBreakdown?.netBill ?? result.currentEnergyCharge)}
                 </div>
-                <p className="text-[11px] text-emerald-100 mt-1">
+                <p className="text-[11px] text-zinc-100 mt-1">
                   AP Statutory Net Bill (EC: {formatCurrency(result.currentTariffBreakdown?.energyCharge ?? result.currentEnergyCharge)})
                 </p>
               </div>
@@ -396,7 +396,7 @@ export function PredictionDisplay({
             <div className="bg-zinc-50/90 dark:bg-zinc-800/40 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 p-4 sm:p-6 flex flex-col gap-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-zinc-200 dark:border-zinc-700/80 pb-3">
                 <div className="flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <Layers className="w-4 h-4 text-zinc-600 dark:text-zinc-400" />
                   <span className="text-xs font-bold uppercase tracking-wider text-zinc-800 dark:text-zinc-200">
                     Official AP Tariff Surcharge Breakdown ({formatNum(result.unitsConsumed)} Units)
                   </span>
@@ -479,7 +479,7 @@ export function PredictionDisplay({
                     <span className="text-zinc-700 dark:text-zinc-300 block font-bold">7. Gross Bill</span>
                     <span className="text-[10px] text-zinc-400">Sum of 6 Items</span>
                   </div>
-                  <span className="font-mono font-bold text-blue-600 dark:text-blue-400 text-sm">
+                  <span className="font-mono font-bold text-zinc-600 dark:text-zinc-400 text-sm">
                     {formatCurrency(result.currentTariffBreakdown.grossBill)}
                   </span>
                 </div>
@@ -490,7 +490,7 @@ export function PredictionDisplay({
                     <span className="text-zinc-500 dark:text-zinc-400 block font-medium">8. Govt Subsidy</span>
                     <span className="text-[10px] text-zinc-400">Lifeline Deduct</span>
                   </div>
-                  <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400 text-sm">
+                  <span className="font-mono font-bold text-zinc-600 dark:text-zinc-400 text-sm">
                     -{formatCurrency(result.currentTariffBreakdown.govtSubsidy)}
                   </span>
                 </div>
@@ -507,12 +507,12 @@ export function PredictionDisplay({
                 </div>
 
                 {/* 10. Final Net Bill */}
-                <div className="bg-emerald-50 dark:bg-emerald-950/60 p-3 rounded-xl border border-emerald-300 dark:border-emerald-800 flex justify-between items-center">
+                <div className="bg-zinc-50 dark:bg-zinc-950/60 p-3 rounded-xl border border-zinc-300 dark:border-zinc-800 flex justify-between items-center">
                   <div>
-                    <span className="text-emerald-950 dark:text-emerald-100 block font-extrabold">10. Final Net Bill</span>
-                    <span className="text-[10px] text-emerald-700 dark:text-emerald-300">Payable Total</span>
+                    <span className="text-zinc-950 dark:text-zinc-100 block font-extrabold">10. Final Net Bill</span>
+                    <span className="text-[10px] text-zinc-700 dark:text-zinc-300">Payable Total</span>
                   </div>
-                  <span className="font-mono font-extrabold text-emerald-700 dark:text-emerald-300 text-base">
+                  <span className="font-mono font-extrabold text-zinc-700 dark:text-zinc-300 text-base">
                     {formatCurrency(result.currentTariffBreakdown.netBill)}
                   </span>
                 </div>
@@ -524,7 +524,7 @@ export function PredictionDisplay({
           {result.currentSlabs.length > 0 && (
             <div className="bg-zinc-50 dark:bg-zinc-800/40 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 p-4 sm:p-5">
               <div className="flex items-center gap-2 mb-3">
-                <Layers className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <Layers className="w-4 h-4 text-zinc-600 dark:text-zinc-400" />
                 <span className="text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
                   Telescopic Progressive Slabs ({formatNum(result.unitsConsumed)} Units)
                 </span>
@@ -538,7 +538,7 @@ export function PredictionDisplay({
                     <div className="text-[11px] text-zinc-400 mt-0.5">@ ₹{slab.rate.toFixed(2)}/unit</div>
                     <div className="mt-2 pt-2 border-t border-zinc-100 dark:border-zinc-700/80 flex items-center justify-between font-mono">
                       <span className="text-zinc-600 dark:text-zinc-300">{formatNum(slab.units)} u</span>
-                      <span className="font-semibold text-emerald-600 dark:text-emerald-400">₹{slab.amount.toFixed(2)}</span>
+                      <span className="font-semibold text-zinc-600 dark:text-zinc-400">₹{slab.amount.toFixed(2)}</span>
                     </div>
                   </div>
                 ))}
@@ -557,8 +557,8 @@ export function PredictionDisplay({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-zinc-100 dark:border-zinc-800 gap-3">
             <div>
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                <h3 className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest">
+                <Sparkles className="w-4 h-4 text-zinc-600 dark:text-zinc-400" />
+                <h3 className="text-xs font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-widest">
                   Statutory Tariff Extrapolation
                 </h3>
               </div>
@@ -582,7 +582,7 @@ export function PredictionDisplay({
                 <span className="text-xs font-bold uppercase tracking-wider">
                   Projected Monthly Units
                 </span>
-                <div className="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-950/60 text-zinc-700 dark:text-zinc-400 flex items-center justify-center">
                   <Sparkles className="w-4 h-4" />
                 </div>
               </div>
@@ -600,21 +600,21 @@ export function PredictionDisplay({
             {/* Projected Net Bill */}
             <div
               id="projected-energy-charge-card"
-              className="bg-emerald-50 dark:bg-emerald-950/40 rounded-2xl border border-emerald-200 dark:border-emerald-800/60 p-5 sm:p-6 flex flex-col justify-between"
+              className="bg-zinc-50 dark:bg-zinc-950/40 rounded-2xl border border-zinc-200 dark:border-zinc-800/60 p-5 sm:p-6 flex flex-col justify-between"
             >
-              <div className="flex items-center justify-between text-emerald-800 dark:text-emerald-300 mb-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <div className="flex items-center justify-between text-zinc-800 dark:text-zinc-300 mb-3">
+                <span className="text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-400">
                   Projected Net Bill (AP Rule-Based)
                 </span>
-                <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-xs">
+                <div className="w-9 h-9 rounded-xl bg-zinc-600 text-white flex items-center justify-center shadow-xs">
                   <IndianRupee className="w-4 h-4" />
                 </div>
               </div>
               <div>
-                <div className="text-3xl sm:text-4xl font-extrabold text-emerald-950 dark:text-emerald-100 tracking-tight">
+                <div className="text-3xl sm:text-4xl font-extrabold text-zinc-950 dark:text-zinc-100 tracking-tight">
                   {formatCurrency(result.projectedTariffBreakdown?.netBill ?? result.projectedEnergyCharge)}
                 </div>
-                <p className="text-xs text-emerald-700 dark:text-emerald-300 mt-2 font-medium">
+                <p className="text-xs text-zinc-700 dark:text-zinc-300 mt-2 font-medium">
                   Full month Net Payable Amount (Energy Charge: {formatCurrency(result.projectedTariffBreakdown?.energyCharge ?? result.projectedEnergyCharge)})
                 </p>
               </div>
@@ -626,7 +626,7 @@ export function PredictionDisplay({
             <div className="bg-zinc-50/90 dark:bg-zinc-800/40 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 p-4 sm:p-6 flex flex-col gap-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-zinc-200 dark:border-zinc-700/80 pb-3">
                 <div className="flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <Layers className="w-4 h-4 text-zinc-600 dark:text-zinc-400" />
                   <span className="text-xs font-bold uppercase tracking-wider text-zinc-800 dark:text-zinc-200">
                     Projected Full Month AP Tariff Breakdown ({formatNum(result.projectedMonthlyUnits)} Units)
                   </span>
@@ -702,7 +702,7 @@ export function PredictionDisplay({
                     <span className="text-zinc-700 dark:text-zinc-300 block font-bold">7. Gross Bill</span>
                     <span className="text-[10px] text-zinc-400">Sum of 6 Items</span>
                   </div>
-                  <span className="font-mono font-bold text-blue-600 dark:text-blue-400 text-sm">
+                  <span className="font-mono font-bold text-zinc-600 dark:text-zinc-400 text-sm">
                     {formatCurrency(result.projectedTariffBreakdown.grossBill)}
                   </span>
                 </div>
@@ -712,7 +712,7 @@ export function PredictionDisplay({
                     <span className="text-zinc-500 dark:text-zinc-400 block font-medium">8. Govt Subsidy</span>
                     <span className="text-[10px] text-zinc-400">Lifeline Deduct</span>
                   </div>
-                  <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400 text-sm">
+                  <span className="font-mono font-bold text-zinc-600 dark:text-zinc-400 text-sm">
                     -{formatCurrency(result.projectedTariffBreakdown.govtSubsidy)}
                   </span>
                 </div>
@@ -727,12 +727,12 @@ export function PredictionDisplay({
                   </span>
                 </div>
 
-                <div className="bg-emerald-50 dark:bg-emerald-950/60 p-3 rounded-xl border border-emerald-300 dark:border-emerald-800 flex justify-between items-center">
+                <div className="bg-zinc-50 dark:bg-zinc-950/60 p-3 rounded-xl border border-zinc-300 dark:border-zinc-800 flex justify-between items-center">
                   <div>
-                    <span className="text-emerald-950 dark:text-emerald-100 block font-extrabold">10. Final Net Bill</span>
-                    <span className="text-[10px] text-emerald-700 dark:text-emerald-300">Payable Total</span>
+                    <span className="text-zinc-950 dark:text-zinc-100 block font-extrabold">10. Final Net Bill</span>
+                    <span className="text-[10px] text-zinc-700 dark:text-zinc-300">Payable Total</span>
                   </div>
-                  <span className="font-mono font-extrabold text-emerald-700 dark:text-emerald-300 text-base">
+                  <span className="font-mono font-extrabold text-zinc-700 dark:text-zinc-300 text-base">
                     {formatCurrency(result.projectedTariffBreakdown.netBill)}
                   </span>
                 </div>
@@ -744,7 +744,7 @@ export function PredictionDisplay({
           {result.projectedSlabs.length > 0 && (
             <div className="bg-zinc-50 dark:bg-zinc-800/40 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 p-4 sm:p-5">
               <div className="flex items-center gap-2 mb-3">
-                <Layers className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <Layers className="w-4 h-4 text-zinc-600 dark:text-zinc-400" />
                 <span className="text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
                   Telescopic Slab Breakdown for {formatNum(result.projectedMonthlyUnits)} Projected Units
                 </span>
@@ -758,7 +758,7 @@ export function PredictionDisplay({
                     <div className="text-[11px] text-zinc-400 mt-0.5">@ ₹{slab.rate.toFixed(2)}/unit</div>
                     <div className="mt-2 pt-2 border-t border-zinc-100 dark:border-zinc-700/80 flex items-center justify-between font-mono">
                       <span className="text-zinc-600 dark:text-zinc-300">{formatNum(slab.units)} u</span>
-                      <span className="font-semibold text-emerald-600 dark:text-emerald-400">₹{slab.amount.toFixed(2)}</span>
+                      <span className="font-semibold text-zinc-600 dark:text-zinc-400">₹{slab.amount.toFixed(2)}</span>
                     </div>
                   </div>
                 ))}

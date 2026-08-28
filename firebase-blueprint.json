@@ -1,0 +1,73 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile data",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 200 },
+        "created_at": { "type": "number" }
+      },
+      "required": ["name", "email", "created_at"]
+    },
+    "Meter": {
+      "title": "Meter",
+      "description": "A meter belonging to a user",
+      "type": "object",
+      "properties": {
+        "meter_name": { "type": "string", "maxLength": 50 },
+        "meter_type": { "type": "string", "enum": ["Home", "Office", "Shop", "Factory", "Other"] },
+        "state": { "type": "string", "enum": ["AP", "TN"] },
+        "created_at": { "type": "number" }
+      },
+      "required": ["meter_name", "meter_type", "state", "created_at"]
+    },
+    "DailyUsage": {
+      "title": "Daily Usage",
+      "description": "Daily usage recorded for a meter",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "maxLength": 10 },
+        "meter_units": { "type": "number" },
+        "created_at": { "type": "number" }
+      },
+      "required": ["date", "meter_units", "created_at"]
+    },
+    "Prediction": {
+      "title": "Prediction",
+      "description": "A prediction made for a meter",
+      "type": "object",
+      "properties": {
+        "from_date": { "type": "string", "maxLength": 20 },
+        "to_date": { "type": "string", "maxLength": 20 },
+        "meter_units": { "type": "number" },
+        "state": { "type": "string", "enum": ["AP", "TN"] },
+        "subsidy_available": { "type": "string", "enum": ["Yes", "No"] },
+        "projected_monthly_units": { "type": "number" },
+        "predicted_monthly_bill": { "type": "number" },
+        "predicted_monthly_net_bill": { "type": "number" },
+        "created_at": { "type": "number" }
+      },
+      "required": ["from_date", "to_date", "meter_units", "state", "subsidy_available", "projected_monthly_units", "predicted_monthly_bill", "predicted_monthly_net_bill", "created_at"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profile data"
+    },
+    "/users/{userId}/meters/{meterId}": {
+      "schema": { "$ref": "#/entities/Meter" },
+      "description": "Meters belonging to the user"
+    },
+    "/users/{userId}/meters/{meterId}/daily_usage/{usageId}": {
+      "schema": { "$ref": "#/entities/DailyUsage" },
+      "description": "Daily usage records for a specific meter"
+    },
+    "/users/{userId}/meters/{meterId}/predictions/{predictionId}": {
+      "schema": { "$ref": "#/entities/Prediction" },
+      "description": "Predictions made for a specific meter"
+    }
+  }
+}

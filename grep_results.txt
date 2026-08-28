@@ -1,0 +1,4 @@
+src/components/DailyEnergyTracking.tsx:                            className="p-1.5 rounded-lg text-zinc-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/60 transition-colors cursor-pointer"
+src/components/MLModelAnalysis.tsx:                  <span className="w-5 h-5 rounded-full bg-red-50 dark:bg-red-950/60 text-red-600 dark:text-red-400 font-mono text-[10px] font-bold flex items-center justify-center shrink-0">
+src/components/MLModelAnalysis.tsx:                    <code className="font-mono font-semibold text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/60 px-1.5 py-0.5 rounded border border-red-200 dark:border-red-800">
+src/components/MLModelAnalysis.tsx:                <span className="text-[10px] font-semibold uppercase tracking-wider text-red-500 dark:text-red-400 bg-red-50 dark:bg-red-950/60 px-2 py-0.5 rounded-full shrink-0">

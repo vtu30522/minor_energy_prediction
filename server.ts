@@ -3,6 +3,9 @@ import path from 'path';
 import fs from 'fs';
 import { spawn } from 'child_process';
 import { createServer as createViteServer } from 'vite';
+import { GoogleGenAI } from '@google/genai';
+
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 const app = express();
 const PORT = 3000;
@@ -70,6 +73,27 @@ app.get(['/api/model-metrics', '/api/model-performance'], async (req, res) => {
     test_rows: 20000,
     random_state: 42
   });
+});
+
+app.post('/api/chat', async (req, res) => {
+  try {
+    const { messages, systemInstruction, model } = req.body;
+    
+    // Default to flash if no model provided
+    const selectedModel = model || 'gemini-3.5-flash';
+    
+    const response = await ai.models.generateContent({
+      model: selectedModel,
+      contents: messages,
+      config: {
+        systemInstruction: systemInstruction || "You are a helpful AI assistant specialized in energy consumption, prediction, and analytics.",
+      }
+    });
+    res.json({ text: response.text });
+  } catch (error: any) {
+    console.error('Chat error:', error);
+    res.status(500).json({ error: error.message });
+  }
 });
 
 app.post('/api/predict', async (req, res) => {

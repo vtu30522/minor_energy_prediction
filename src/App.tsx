@@ -1,4 +1,9 @@
 import React, { useState, useEffect } from 'react';
+
+import { useAuth } from './context/AuthContext';
+import { useMigration } from './hooks/useMigration';
+import { SignInView } from './components/SignInView';
+import { AddMeterModal } from './components/AddMeterModal';
 import { Header, NavigationTab } from './components/Header';
 import { DashboardOverview } from './components/DashboardOverview';
 import { EnergyForm } from './components/EnergyForm';
@@ -8,11 +13,18 @@ import { EnergyConsumptionForecast } from './components/EnergyConsumptionForecas
 import { DailyEnergyTracking } from './components/DailyEnergyTracking';
 import { SevenDayEnergyAnalysis } from './components/SevenDayEnergyAnalysis';
 import { PredictionValidationView } from './components/PredictionValidationView';
+import { PredictionHistory } from './components/PredictionHistory';
 import { ReportView } from './components/ReportView';
+import { GeminiChat } from './components/GeminiChat';
 import { EnergyFormData, PredictionResult, MLPredictionResult, ModelMetricsData } from './types';
+import { collection, addDoc } from 'firebase/firestore';
+import { db } from './firebase';
 import { calculateEnergyPrediction } from './utils/calculator';
 
 export default function App() {
+
+  const { user, loading, meters, selectedMeter } = useAuth();
+  useMigration();
   const [activeTab, setActiveTab] = useState<NavigationTab>('dashboard');
   const [isDark, setIsDark] = useState<boolean>(() => {
     try {
@@ -146,7 +158,7 @@ export default function App() {
       }
 
       const mlData = await response.json();
-      setMlResult({
+      const mlRes = {
         predictedMonthlyUnits: mlData.predicted_monthly_units,
         predictedNetBill: mlData.predicted_net_bill,
         billingDays: mlData.billing_days,
@@ -154,7 +166,27 @@ export default function App() {
         monthDays: mlData.month_days,
         modelUsed: mlData.model_used || 'Gradient Boosting Regressor',
         features: mlData.features
-      });
+      };
+      setMlResult(mlRes);
+
+      // Save to Firestore history
+      if (user && selectedMeter) {
+        try {
+          await addDoc(collection(db, `users/${user.uid}/meters/${selectedMeter.id}/predictions`), {
+            from_date: formData.fromDate,
+            to_date: formData.toDate,
+            meter_units: Number(formData.unitsConsumed),
+            state: formData.state,
+            subsidy_available: formData.subsidy,
+            projected_monthly_units: mlData.predicted_monthly_units,
+            predicted_monthly_bill: mlData.predicted_bill || mlData.predicted_net_bill, // Note: rules check for predicted_monthly_bill and predicted_monthly_net_bill
+            predicted_monthly_net_bill: mlData.predicted_net_bill,
+            created_at: Date.now()
+          });
+        } catch (fbErr) {
+          console.error("Failed to save prediction history:", fbErr);
+        }
+      }
     } catch (err: any) {
       console.warn('Backend ML API fetch failed:', err);
       setError('Unable to fetch ML prediction from server. Please ensure the Python ML service is active.');
@@ -176,7 +208,30 @@ export default function App() {
     setError(null);
   };
 
-  return (
+  
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-zinc-50 dark:bg-zinc-950">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-zinc-900 dark:border-white"></div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <SignInView />;
+  }
+  
+  if (meters.length === 0) {
+    return (
+      <div className="min-h-screen flex flex-col bg-zinc-50 dark:bg-zinc-950 font-sans text-zinc-900 dark:text-zinc-100 transition-colors duration-200">
+        <Header activeTab={activeTab} onTabChange={setActiveTab} isDark={isDark} onToggleTheme={toggleTheme} />
+        <main className="flex-1 w-full max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 flex items-center justify-center">
+          <AddMeterModal isFirstMeter={true} />
+        </main>
+      </div>
+    );
+  }
+return (
     <div id="app-root" className="min-h-screen bg-zinc-50 dark:bg-zinc-950 flex flex-col font-sans text-zinc-900 dark:text-zinc-100 transition-colors duration-200">
       <Header
         activeTab={activeTab}
@@ -207,7 +262,7 @@ export default function App() {
 
               <div className="bg-zinc-900 dark:bg-zinc-900 text-zinc-300 p-5 sm:p-6 rounded-2xl border border-zinc-800 flex flex-col justify-center shadow-xs">
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-zinc-400 animate-pulse"></span>
                   <p className="text-[11px] font-mono uppercase tracking-wider text-zinc-400 font-bold">
                     Dual Engine Architecture
                   </p>
@@ -218,38 +273,38 @@ export default function App() {
                 <div className="mt-4 pt-3 border-t border-zinc-800 flex flex-col gap-2">
                   <button
                     onClick={() => setActiveTab('daily')}
-                    className="text-xs text-amber-400 hover:text-amber-300 font-semibold text-left flex items-center justify-between cursor-pointer group"
+                    className="text-xs text-zinc-400 hover:text-zinc-300 font-semibold text-left flex items-center justify-between cursor-pointer group"
                   >
                     <span>Track Daily Meter Readings</span>
-                    <span className="transition-transform group-hover:tranzinc-x-1">&rarr;</span>
+                    <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
                   </button>
                   <button
                     onClick={() => setActiveTab('seven-day')}
-                    className="text-xs text-emerald-400 hover:text-emerald-300 font-semibold text-left flex items-center justify-between cursor-pointer group"
+                    className="text-xs text-zinc-400 hover:text-zinc-300 font-semibold text-left flex items-center justify-between cursor-pointer group"
                   >
                     <span>7-Day Energy Analysis</span>
-                    <span className="transition-transform group-hover:tranzinc-x-1">&rarr;</span>
+                    <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
                   </button>
                   <button
                     onClick={() => setActiveTab('forecast')}
-                    className="text-xs text-blue-400 hover:text-blue-300 font-semibold text-left flex items-center justify-between cursor-pointer group"
+                    className="text-xs text-zinc-400 hover:text-zinc-300 font-semibold text-left flex items-center justify-between cursor-pointer group"
                   >
                     <span>View Energy Consumption Forecast</span>
-                    <span className="transition-transform group-hover:tranzinc-x-1">&rarr;</span>
+                    <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
                   </button>
                   <button
                     onClick={() => setActiveTab('validation')}
-                    className="text-xs text-teal-400 hover:text-teal-300 font-semibold text-left flex items-center justify-between cursor-pointer group"
+                    className="text-xs text-zinc-400 hover:text-zinc-300 font-semibold text-left flex items-center justify-between cursor-pointer group"
                   >
                     <span>Prediction Validation View</span>
-                    <span className="transition-transform group-hover:tranzinc-x-1">&rarr;</span>
+                    <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
                   </button>
                   <button
                     onClick={() => setActiveTab('analysis')}
                     className="text-xs text-zinc-300 hover:text-white font-semibold text-left flex items-center justify-between cursor-pointer group"
                   >
                     <span>View ML Model Analysis &amp; Evaluation</span>
-                    <span className="transition-transform group-hover:tranzinc-x-1">&rarr;</span>
+                    <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
                   </button>
                 </div>
               </div>
@@ -307,6 +362,8 @@ export default function App() {
             modelMetrics={modelMetrics}
             onNavigateToPredictor={() => setActiveTab('predictor')}
           />
+        ) : activeTab === 'history' ? (
+          <PredictionHistory />
         ) : activeTab === 'report' ? (
           <ReportView
             modelMetrics={modelMetrics}
