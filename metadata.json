@@ -1,0 +1,6 @@
+{
+  "name": "Smart Energy Predictor",
+  "description": "Smart Energy Consumption Intelligence and Electricity Bill Prediction dashboard with Gradient Boosting ML regressor, AP LT-1 telescopic tariff engine, and 7-day smart analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
